@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neovim Command Cheatsheet (Lazy Setup)</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Tailwind CSS CDN for quick prototyping -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans leading-normal tracking-normal">
+    <div class="container mx-auto p-4">
+        <header class="text-center my-8">
+            <h1 class="text-5xl font-bold text-gray-50">Neovim <span class="text-indigo-400">Lazy</span> Cheatsheet</h1>
+            <p class="mt-2 text-lg text-gray-300">Comandos esenciales para Neovim con configuración tipo <span class="font-semibold">Lazy</span></p>
+        </header>
+
+        <input type="text" id="search-input" placeholder="Buscar comandos..." class="w-full p-3 mb-6 border border-gray-700 bg-gray-800 text-gray-100 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-lg">
+
+        <nav class="mb-8">
+            <ul class="flex flex-wrap justify-center gap-2">
+                <li><a href="#all" class="category-link px-4 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 transition-colors">Mostrar Todos</a></li>
+                <li><a href="#general" class="category-link px-4 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 transition-colors">General</a></li>
+                <li><a href="#movement" class="category-link px-4 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 transition-colors">Movimiento</a></li>
+                <li><a href="#editing" class="category-link px-4 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 transition-colors">Edición</a></li>
+                <li><a href="#windows-buffers" class="category-link px-4 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 transition-colors">Ventanas & Buffers</a></li>
+                <li><a href="#files" class="category-link px-4 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 transition-colors">Archivos</a></li>
+                <li><a href="#search-replace" class="category-link px-4 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 transition-colors">Buscar & Reemplazar</a></li>
+                <li><a href="#plugins" class="category-link px-4 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 transition-colors">Plugins & LSP</a></li>
+                <li><a href="#configuration" class="category-link px-4 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 transition-colors">Configuración</a></li>
+                <li><a href="#lazy-extras" class="category-link px-4 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 transition-colors">Lazy Extras</a></li>
+                <li><a href="#ai" class="category-link px-4 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 transition-colors">Copilot & IA</a></li>
+            </ul>
+        </nav>
+
+        <main id="commands-container">
+            <!-- Commands will be dynamically loaded here or hardcoded initially -->
+
+            <section id="general" class="mb-10 p-6 bg-gray-800 rounded-lg shadow-md">
+                <h2 class="text-3xl font-semibold text-gray-50 mb-4 border-b-2 border-indigo-500 pb-2">General</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Example Command Card -->
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Guardar Archivo</h3>
+                        <p class="text-sm text-gray-400">Categoría: General</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:w</code>
+                        <p class="text-gray-300">Guarda los cambios en el archivo actual.</p>
+                    </div>
+                     <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Salir de Neovim</h3>
+                        <p class="text-sm text-gray-400">Categoría: General</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:q</code>
+                        <p class="text-gray-300">Cierra la ventana actual o Neovim si es la última ventana.</p>
+                    </div>
+                     <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Guardar y Salir</h3>
+                        <p class="text-sm text-gray-400">Categoría: General</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:wq</code>
+                        <p class="text-gray-300">Guarda los cambios y luego cierra la ventana/Neovim.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Forzar Salida sin Guardar</h3>
+                        <p class="text-sm text-gray-400">Categoría: General</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:q!</code>
+                        <p class="text-gray-300">Cierra la ventana/Neovim sin guardar los cambios.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Guardar todo y Salir</h3>
+                        <p class="text-sm text-gray-400">Categoría: General</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:x</code>
+                        <p class="text-gray-300">Guarda el archivo solo si hay cambios y sale.</p>
+                    </div>
+                     <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Forzar Guardar y Salir</h3>
+                        <p class="text-sm text-gray-400">Categoría: General</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">ZZ</code>
+                        <p class="text-gray-300">Equivalente a :wq (guardar y salir).</p>
+                    </div>
+                     <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Forzar Salir sin Guardar</h3>
+                        <p class="text-sm text-gray-400">Categoría: General</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">ZQ</code>
+                        <p class="text-gray-300">Equivalente a :q! (salir sin guardar).</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="movement" class="mb-10 p-6 bg-gray-800 rounded-lg shadow-md">
+                <h2 class="text-3xl font-semibold text-gray-50 mb-4 border-b-2 border-indigo-500 pb-2">Movimiento Básico</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Mover cursor a la izquierda</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">h</code>
+                        <p class="text-gray-300">Mueve el cursor un carácter a la izquierda.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Mover cursor abajo</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">j</code>
+                        <p class="text-gray-300">Mueve el cursor una línea hacia abajo.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Mover cursor arriba</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">k</code>
+                        <p class="text-gray-300">Mueve el cursor una línea hacia arriba.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Mover cursor a la derecha</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">l</code>
+                        <p class="text-gray-300">Mueve el cursor un carácter a la derecha.</p>
+                    </div>
+                     <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Inicio de línea (primer caracter no-blanco)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">^</code>
+                        <p class="text-gray-300">Mueve el cursor al primer carácter no-blanco de la línea actual.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Inicio de línea (columna 0)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">0</code>
+                        <p class="text-gray-300">Mueve el cursor al inicio absoluto de la línea (columna 0).</p>
+                    </div>
+                     <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Fin de línea</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">$</code>
+                        <p class="text-gray-300">Mueve el cursor al final de la línea actual.</p>
+                    </div>
+                     <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Siguiente palabra</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">w</code>
+                        <p class="text-gray-300">Mueve el cursor al inicio de la siguiente palabra.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Fin de palabra</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">e</code>
+                        <p class="text-gray-300">Mueve el cursor al final de la palabra actual.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Palabra anterior</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">b</code>
+                        <p class="text-gray-300">Mueve el cursor al inicio de la palabra anterior.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Ir a línea (modo comando)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:N</code>
+                        <p class="text-gray-300">Va a la línea número N (ej. :100 para ir a la línea 100).</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Ir a línea (normal mode)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">NGG o GN</code>
+                        <p class="text-gray-300">Va a la línea número N (ej. 100gg o g100).</p>
+                    </div>
+                     <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Desplazarse media página abajo</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">Ctrl-d</code>
+                        <p class="text-gray-300">Desplaza la vista media página hacia abajo.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Desplazarse media página arriba</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">Ctrl-u</code>
+                        <p class="text-gray-300">Desplaza la vista media página hacia arriba.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Desplazarse una página abajo</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">Ctrl-f</code>
+                        <p class="text-gray-300">Desplaza la vista una página completa hacia abajo.</p>
+                    </div>
+                     <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Desplazarse una página arriba</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">Ctrl-b</code>
+                        <p class="text-gray-300">Desplaza la vista una página completa hacia arriba.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Ir al inicio del archivo</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">gg</code>
+                        <p class="text-gray-300">Mueve el cursor al inicio del archivo.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Ir al final del archivo</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">G</code>
+                        <p class="text-gray-300">Mueve el cursor al final del archivo.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Ir a carácter en la línea</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">f{char} / F{char}</code>
+                        <p class="text-gray-300">Salta al siguiente/anterior carácter {char} en la línea. Ej: <code class="bg-gray-600 px-1 rounded">fa</code> va a la próxima 'a'.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Ir hasta carácter en la línea</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">t{char} / T{char}</code>
+                        <p class="text-gray-300">Salta hasta justo antes/después del carácter {char} en la línea. Útil con operadores como <code class="bg-gray-600 px-1 rounded">dt)</code>.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Repetir salto f/t</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">; / ,</code>
+                        <p class="text-gray-300"><code class="bg-gray-600 px-1 rounded">;</code> repite el último f/t hacia adelante. <code class="bg-gray-600 px-1 rounded">,</code> lo repite en dirección opuesta.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Ir al par (paréntesis/llave/corchete)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">%</code>
+                        <p class="text-gray-300">Salta al paréntesis, llave o corchete que hace par con el que está bajo el cursor.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Buscar palabra bajo el cursor</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">* / #</code>
+                        <p class="text-gray-300"><code class="bg-gray-600 px-1 rounded">*</code> busca la siguiente ocurrencia de la palabra bajo el cursor. <code class="bg-gray-600 px-1 rounded">#</code> busca la anterior.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Establecer marca</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">m{a-zA-Z}</code>
+                        <p class="text-gray-300">Establece una marca en la posición actual. Letras minúsculas son locales al buffer, mayúsculas son globales.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Ir a marca</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">'{marca} / `{marca}</code>
+                        <p class="text-gray-300"><code class="bg-gray-600 px-1 rounded">'a</code> va a la línea de la marca. <code class="bg-gray-600 px-1 rounded">`a</code> va a la posición exacta. <code class="bg-gray-600 px-1 rounded">''</code> vuelve a la posición anterior.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Siguiente/Anterior párrafo</h3>
+                        <p class="text-sm text-gray-400">Categoría: Movimiento</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">} / {</code>
+                        <p class="text-gray-300">Salta al siguiente/anterior bloque de texto separado por líneas en blanco.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="editing" class="mb-10 p-6 bg-gray-800 rounded-lg shadow-md">
+                <h2 class="text-3xl font-semibold text-gray-50 mb-4 border-b-2 border-indigo-500 pb-2">Edición Básica & Cortar/Pegar</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Modo Insertar (antes del cursor)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">i</code>
+                        <p class="text-gray-300">Entra en modo insertar antes del cursor.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Modo Insertar (al final de la línea)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">A</code>
+                        <p class="text-gray-300">Entra en modo insertar al final de la línea actual.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Modo Insertar (inicio de línea)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">I</code>
+                        <p class="text-gray-300">Entra en modo insertar al primer caracter no-blanco de la línea.</p>
+                    </div>
+                     <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Modo Insertar (después del cursor)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">a</code>
+                        <p class="text-gray-300">Entra en modo insertar después del cursor.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Nueva línea abajo</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">o</code>
+                        <p class="text-gray-300">Inserta una nueva línea debajo de la actual y entra en modo insertar.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Nueva línea arriba</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">O</code>
+                        <p class="text-gray-300">Inserta una nueva línea encima de la actual y entra en modo insertar.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Borrar carácter</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">x</code>
+                        <p class="text-gray-300">Borra el carácter bajo el cursor.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Borrar línea</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">dd</code>
+                        <p class="text-gray-300">Borra la línea actual y la guarda en el registro predeterminado (corta).</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Borrar palabra</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">dw</code>
+                        <p class="text-gray-300">Borra desde el cursor hasta el final de la palabra.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Cambiar línea</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">cc</code>
+                        <p class="text-gray-300">Borra la línea actual y entra en modo insertar.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Cambiar palabra</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">cw</code>
+                        <p class="text-gray-300">Borra desde el cursor hasta el final de la palabra y entra en modo insertar.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Pegar después</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">p</code>
+                        <p class="text-gray-300">Pega el contenido del registro después del cursor.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Pegar antes</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">P</code>
+                        <p class="text-gray-300">Pega el contenido del registro antes del cursor.</p>
+                    </div>
+                     <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Copiar línea</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">yy</code>
+                        <p class="text-gray-300">Copia la línea actual al registro predeterminado.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Deshacer</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">u</code>
+                        <p class="text-gray-300">Deshace la última acción.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Rehacer</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">Ctrl-r</code>
+                        <p class="text-gray-300">Rehace la última acción deshecha.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Seleccionar carácter (Modo Visual)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">v</code>
+                        <p class="text-gray-300">Entra en modo visual para seleccionar caracteres.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Seleccionar línea (Modo Visual de Línea)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">V</code>
+                        <p class="text-gray-300">Entra en modo visual para seleccionar líneas completas.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Seleccionar bloque (Modo Visual de Bloque)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">Ctrl-v</code>
+                        <p class="text-gray-300">Entra en modo visual para seleccionar bloques rectangulares.</p>
+                    </div>
+                     <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Seleccionar todo el archivo</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">ggVG</code>
+                        <p class="text-gray-300">Selecciona todo el contenido del archivo.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Repetir última acción</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">.</code>
+                        <p class="text-gray-300">Repite el último comando de edición. Uno de los comandos más poderosos de Vim.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Unir líneas</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">J</code>
+                        <p class="text-gray-300">Une la línea actual con la siguiente, eliminando el salto de línea.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Reemplazar carácter</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">r{char}</code>
+                        <p class="text-gray-300">Reemplaza el carácter bajo el cursor por {char} sin entrar en modo insertar.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Indentar / Des-indentar</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">&gt;&gt; / &lt;&lt;</code>
+                        <p class="text-gray-300">Indenta o des-indenta la línea actual. En modo visual, <code class="bg-gray-600 px-1 rounded">&gt;</code> y <code class="bg-gray-600 px-1 rounded">&lt;</code> para la selección.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Auto-indentar</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">= / ==</code>
+                        <p class="text-gray-300"><code class="bg-gray-600 px-1 rounded">==</code> auto-indenta la línea actual. <code class="bg-gray-600 px-1 rounded">gg=G</code> auto-indenta todo el archivo.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Text Objects: dentro de</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">ci" / di( / yi{ / vi[</code>
+                        <p class="text-gray-300">Cambiar/borrar/copiar/seleccionar <strong>dentro</strong> de comillas, paréntesis, llaves, corchetes. Ej: <code class="bg-gray-600 px-1 rounded">ci"</code> cambia el texto dentro de las comillas.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Text Objects: alrededor de</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">ca" / da( / ya{ / va[</code>
+                        <p class="text-gray-300">Cambiar/borrar/copiar/seleccionar <strong>incluyendo</strong> los delimitadores. Ej: <code class="bg-gray-600 px-1 rounded">da(</code> borra todo incluyendo los paréntesis.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Text Objects: palabra</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">ciw / diw / yiw / viw</code>
+                        <p class="text-gray-300">Opera sobre la palabra completa bajo el cursor. <code class="bg-gray-600 px-1 rounded">ciw</code> cambia toda la palabra, <code class="bg-gray-600 px-1 rounded">caw</code> incluye el espacio.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Grabar macro</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">q{a-z} ... q</code>
+                        <p class="text-gray-300">Graba una secuencia de comandos en el registro {a-z}. Presiona <code class="bg-gray-600 px-1 rounded">q</code> para detener. Ejecuta con <code class="bg-gray-600 px-1 rounded">@a</code>. Repite con <code class="bg-gray-600 px-1 rounded">@@</code>.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Cambiar mayúsculas/minúsculas</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">~ / gU / gu</code>
+                        <p class="text-gray-300"><code class="bg-gray-600 px-1 rounded">~</code> alterna el caso. <code class="bg-gray-600 px-1 rounded">gUiw</code> pasa a mayúsculas. <code class="bg-gray-600 px-1 rounded">guiw</code> pasa a minúsculas.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Borrar hasta el final de línea</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">D / C</code>
+                        <p class="text-gray-300"><code class="bg-gray-600 px-1 rounded">D</code> borra desde el cursor hasta el final de la línea. <code class="bg-gray-600 px-1 rounded">C</code> lo mismo pero entra en modo insertar.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Pegar desde clipboard del sistema</h3>
+                        <p class="text-sm text-gray-400">Categoría: Edición</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">"+p / "+y</code>
+                        <p class="text-gray-300"><code class="bg-gray-600 px-1 rounded">"+y</code> copia al clipboard del sistema. <code class="bg-gray-600 px-1 rounded">"+p</code> pega desde el clipboard del sistema.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="windows-buffers" class="mb-10 p-6 bg-gray-800 rounded-lg shadow-md">
+                <h2 class="text-3xl font-semibold text-gray-50 mb-4 border-b-2 border-indigo-500 pb-2">Ventanas & Buffers</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Dividir ventana horizontalmente</h3>
+                        <p class="text-sm text-gray-400">Categoría: Ventanas & Buffers</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:sp o :split</code>
+                        <p class="text-gray-300">Divide la ventana actual horizontalmente, mostrando el mismo buffer o uno nuevo.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Dividir ventana verticalmente</h3>
+                        <p class="text-sm text-gray-400">Categoría: Ventanas & Buffers</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:vsp o :vsplit</code>
+                        <p class="text-gray-300">Divide la ventana actual verticalmente, mostrando el mismo buffer o uno nuevo.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Navegar entre ventanas</h3>
+                        <p class="text-sm text-gray-400">Categoría: Ventanas & Buffers</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">Ctrl-w h/j/k/l</code>
+                        <p class="text-gray-300">Mueve el foco a la ventana a la izquierda/abajo/arriba/derecha.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Cerrar ventana actual</h3>
+                        <p class="text-sm text-gray-400">Categoría: Ventanas & Buffers</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:close o Ctrl-w c</code>
+                        <p class="text-gray-300">Cierra la ventana actual.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Cambiar al siguiente buffer</h3>
+                        <p class="text-sm text-gray-400">Categoría: Ventanas & Buffers</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:bnext o :bn</code>
+                        <p class="text-gray-300">Carga el siguiente buffer en la lista.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Cambiar al buffer anterior</h3>
+                        <p class="text-sm text-gray-400">Categoría: Ventanas & Buffers</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:bprev o :bp</code>
+                        <p class="text-gray-300">Carga el buffer anterior en la lista.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Listar buffers</h3>
+                        <p class="text-sm text-gray-400">Categoría: Ventanas & Buffers</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:ls o :buffers</code>
+                        <p class="text-gray-300">Muestra una lista de todos los buffers abiertos.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Saltar a buffer por número/nombre</h3>
+                        <p class="text-sm text-gray-400">Categoría: Ventanas & Buffers</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:buffer N o :b N</code>
+                        <p class="text-gray-300">Abre el buffer número N. También se puede usar el nombre del buffer.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Cerrar buffer</h3>
+                        <p class="text-sm text-gray-400">Categoría: Ventanas & Buffers</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:bd o :bdelete</code>
+                        <p class="text-gray-300">Cierra el buffer actual sin cerrar la ventana. En LazyVim: <code class="bg-gray-600 px-1 rounded">&lt;Leader&gt;bd</code>.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Redimensionar ventanas</h3>
+                        <p class="text-sm text-gray-400">Categoría: Ventanas & Buffers</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">Ctrl-w + / Ctrl-w - / Ctrl-w &gt; / Ctrl-w &lt;</code>
+                        <p class="text-gray-300">Aumenta/reduce la altura o ancho de la ventana actual. <code class="bg-gray-600 px-1 rounded">Ctrl-w =</code> las iguala.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Maximizar ventana</h3>
+                        <p class="text-sm text-gray-400">Categoría: Ventanas & Buffers</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">Ctrl-w o</code>
+                        <p class="text-gray-300">Cierra todas las ventanas excepto la actual (:only).</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Abrir nueva pestaña</h3>
+                        <p class="text-sm text-gray-400">Categoría: Ventanas & Buffers</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:tabnew / gt / gT</code>
+                        <p class="text-gray-300"><code class="bg-gray-600 px-1 rounded">:tabnew</code> abre nueva pestaña. <code class="bg-gray-600 px-1 rounded">gt</code>/<code class="bg-gray-600 px-1 rounded">gT</code> navega entre pestañas.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="files" class="mb-10 p-6 bg-gray-800 rounded-lg shadow-md">
+                <h2 class="text-3xl font-semibold text-gray-50 mb-4 border-b-2 border-indigo-500 pb-2">Archivos</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Abrir archivo</h3>
+                        <p class="text-sm text-gray-400">Categoría: Archivos</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:e [nombre_archivo]</code>
+                        <p class="text-gray-300">Edita un nuevo archivo o recarga el actual. Con plugin como `nvim-tree` o `Telescope` es más común usar sus atajos.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Guardar archivo como</h3>
+                        <p class="text-sm text-gray-400">Categoría: Archivos</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:w [nombre_archivo]</code>
+                        <p class="text-gray-300">Guarda el buffer actual con un nuevo nombre.</p>
+                    </div>
+                     <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Leer archivo en el buffer actual</h3>
+                        <p class="text-sm text-gray-400">Categoría: Archivos</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:r [nombre_archivo]</code>
+                        <p class="text-gray-300">Inserta el contenido de un archivo en el buffer actual a partir del cursor.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="search-replace" class="mb-10 p-6 bg-gray-800 rounded-lg shadow-md">
+                <h2 class="text-3xl font-semibold text-gray-50 mb-4 border-b-2 border-indigo-500 pb-2">Buscar & Reemplazar</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Buscar (hacia adelante)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Buscar & Reemplazar</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">/patron</code>
+                        <p class="text-gray-300">Busca 'patron' hacia adelante en el archivo.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Buscar (hacia atrás)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Buscar & Reemplazar</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">?patron</code>
+                        <p class="text-gray-300">Busca 'patron' hacia atrás en el archivo.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Siguiente coincidencia</h3>
+                        <p class="text-sm text-gray-400">Categoría: Buscar & Reemplazar</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">n</code>
+                        <p class="text-gray-300">Va a la siguiente ocurrencia de la búsqueda anterior.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Coincidencia anterior</h3>
+                        <p class="text-sm text-gray-400">Categoría: Buscar & Reemplazar</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">N</code>
+                        <p class="text-gray-300">Va a la ocurrencia anterior de la búsqueda anterior.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Reemplazar en línea actual</h3>
+                        <p class="text-sm text-gray-400">Categoría: Buscar & Reemplazar</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:s/old/new/g</code>
+                        <p class="text-gray-300">Reemplaza todas las ocurrencias de 'old' por 'new' en la línea actual. (g = global).</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Reemplazar en todo el archivo</h3>
+                        <p class="text-sm text-gray-400">Categoría: Buscar & Reemplazar</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:%s/old/new/gc</code>
+                        <p class="text-gray-300">Reemplaza todas las ocurrencias de 'old' por 'new' en todo el archivo, con confirmación (c = confirm).</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Limpiar resaltado de búsqueda</h3>
+                        <p class="text-sm text-gray-400">Categoría: Buscar & Reemplazar</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:noh o :nohlsearch</code>
+                        <p class="text-gray-300">Limpia el resaltado de la última búsqueda. En LazyVim: <code class="bg-gray-600 px-1 rounded">&lt;Esc&gt;</code> o <code class="bg-gray-600 px-1 rounded">&lt;Leader&gt;ur</code>.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Reemplazar en selección visual</h3>
+                        <p class="text-sm text-gray-400">Categoría: Buscar & Reemplazar</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:'&lt;,'&gt;s/old/new/g</code>
+                        <p class="text-gray-300">Reemplaza solo dentro de la selección visual actual. Selecciona con <code class="bg-gray-600 px-1 rounded">V</code> y luego escribe <code class="bg-gray-600 px-1 rounded">:</code>.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Buscar y reemplazar palabra bajo cursor</h3>
+                        <p class="text-sm text-gray-400">Categoría: Buscar & Reemplazar</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:%s/&lt;Ctrl-r&gt;&lt;Ctrl-w&gt;/new/gc</code>
+                        <p class="text-gray-300">En modo comando, <code class="bg-gray-600 px-1 rounded">Ctrl-r Ctrl-w</code> inserta la palabra bajo el cursor. Útil para renombrar.</p>
+                    </div>
+                </div>
+            </section>
+
+             <section id="plugins" class="mb-10 p-6 bg-gray-800 rounded-lg shadow-md">
+                <h2 class="text-3xl font-semibold text-gray-50 mb-4 border-b-2 border-indigo-500 pb-2">Plugins & LSP (LazyVim)</h2>
+                <p class="text-gray-300 mb-4">Comandos y atajos de los plugins incluidos en LazyVim por defecto. <code class="bg-gray-600 px-1 rounded">&lt;Leader&gt;</code> es <code class="bg-gray-600 px-1 rounded">Espacio</code> por defecto.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Abrir panel de Lazy.nvim</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:Lazy</code>
+                        <p class="text-gray-300">Abre el panel principal de lazy.nvim donde podés ver, actualizar e instalar plugins.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Actualizar Plugins</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:Lazy update</code>
+                        <p class="text-gray-300">Actualiza todos los plugins gestionados por lazy.nvim.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Sincronizar Plugins</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:Lazy sync</code>
+                        <p class="text-gray-300">Instala plugins faltantes, actualiza y limpia los que ya no se usan.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Ver Extras disponibles</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:LazyExtras</code>
+                        <p class="text-gray-300">Muestra la lista de extras de LazyVim disponibles para activar (lenguajes, herramientas, etc.).</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Buscar archivos (Telescope)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">&lt;Leader&gt;ff</code>
+                        <p class="text-gray-300">Busca archivos por nombre en el proyecto con Telescope.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Buscar texto (Grep)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">&lt;Leader&gt;sg</code>
+                        <p class="text-gray-300">Busca texto en todo el proyecto con grep (Telescope live_grep).</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Buscar buffers abiertos</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">&lt;Leader&gt;fb</code>
+                        <p class="text-gray-300">Lista y busca entre los buffers abiertos.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Archivos recientes</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">&lt;Leader&gt;fr</code>
+                        <p class="text-gray-300">Muestra los archivos abiertos recientemente.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Explorador de archivos (Neo-tree)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">&lt;Leader&gt;e</code>
+                        <p class="text-gray-300">Abre/cierra el explorador de archivos lateral Neo-tree.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Explorador en archivo actual</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">&lt;Leader&gt;E</code>
+                        <p class="text-gray-300">Abre Neo-tree con el archivo actual seleccionado en el árbol.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Ir a definición (LSP)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">gd</code>
+                        <p class="text-gray-300">Salta a la definición del símbolo bajo el cursor.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Ver referencias (LSP)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">gr</code>
+                        <p class="text-gray-300">Lista todas las referencias del símbolo bajo el cursor en el proyecto.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Documentación hover (LSP)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">K</code>
+                        <p class="text-gray-300">Muestra la documentación/tipo del símbolo bajo el cursor en un popup flotante.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Renombrar símbolo (LSP)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">&lt;Leader&gt;cr</code>
+                        <p class="text-gray-300">Renombra el símbolo bajo el cursor en todo el proyecto usando LSP.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Acciones de código (LSP)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">&lt;Leader&gt;ca</code>
+                        <p class="text-gray-300">Muestra acciones de código disponibles (imports, fixes, refactors).</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Formatear código</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">&lt;Leader&gt;cf</code>
+                        <p class="text-gray-300">Formatea el archivo o la selección visual usando el formateador configurado (conform.nvim).</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Diagnósticos (errores/warnings)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">&lt;Leader&gt;xx</code>
+                        <p class="text-gray-300">Abre la lista de diagnósticos con Trouble. <code class="bg-gray-600 px-1 rounded">]d</code> / <code class="bg-gray-600 px-1 rounded">[d</code> para navegar entre diagnósticos.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Terminal flotante</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">&lt;Leader&gt;ft</code>
+                        <p class="text-gray-300">Abre una terminal flotante dentro de Neovim. <code class="bg-gray-600 px-1 rounded">&lt;C-/&gt;</code> también la alterna.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Git status (Neo-tree)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">&lt;Leader&gt;gs</code>
+                        <p class="text-gray-300">Abre el estado de git. También <code class="bg-gray-600 px-1 rounded">&lt;Leader&gt;gg</code> para abrir lazygit si está instalado.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Notificaciones</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">&lt;Leader&gt;sn</code>
+                        <p class="text-gray-300">Muestra el historial de notificaciones (noice.nvim / notify).</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Which-key (ayuda de atajos)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Plugins</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">&lt;Leader&gt;</code>
+                        <p class="text-gray-300">Presiona <code class="bg-gray-600 px-1 rounded">Espacio</code> y esperá: which-key muestra todos los atajos disponibles organizados por categoría.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="configuration" class="mb-10 p-6 bg-gray-800 rounded-lg shadow-md">
+                <h2 class="text-3xl font-semibold text-gray-50 mb-4 border-b-2 border-indigo-500 pb-2">Configuración</h2>
+                <p class="text-gray-300 mb-4">En Neovim, la configuración se realiza principalmente a través del archivo `init.lua` (o `init.vim`).</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Abrir archivo de configuración</h3>
+                        <p class="text-sm text-gray-400">Categoría: Configuración</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:e $MYVIMRC</code>
+                        <p class="text-gray-300">Abre tu archivo `init.lua` (o `init.vim`) para edición.</p>
+                    </div>
+                     <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Recargar configuración</h3>
+                        <p class="text-sm text-gray-400">Categoría: Configuración</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:source $MYVIMRC</code>
+                        <p class="text-gray-300">Recarga el archivo de configuración actual sin reiniciar Neovim.</p>
+                    </div>
+                     <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Mostrar opciones</h3>
+                        <p class="text-sm text-gray-400">Categoría: Configuración</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:set [opción]?</code>
+                        <p class="text-gray-300">Muestra el valor de una opción (ej. `:set number?`). `:set no[opción]` para desactivar.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="lazy-extras" class="mb-10 p-6 bg-gray-800 rounded-lg shadow-md">
+                <h2 class="text-3xl font-semibold text-gray-50 mb-4 border-b-2 border-indigo-500 pb-2">Lazy Extras</h2>
+                <p class="text-gray-300 mb-4">Los Extras de LazyVim son paquetes preconfigurados que podés activar con <code class="bg-gray-600 px-1 rounded">:LazyExtras</code>. Agregan soporte para lenguajes, herramientas y funcionalidades adicionales.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Activar/Desactivar Extras</h3>
+                        <p class="text-sm text-gray-400">Categoría: Lazy Extras</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:LazyExtras</code>
+                        <p class="text-gray-300">Abre el gestor de extras. Presiona <code class="bg-gray-600 px-1 rounded">x</code> para activar/desactivar un extra. Los cambios se guardan en <code class="bg-gray-600 px-1 rounded">lazy.lua</code>.</p>
+                    </div>
+
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow border-l-4 border-indigo-400">
+                        <h3 class="text-xl font-medium text-gray-50">TypeScript / JavaScript</h3>
+                        <p class="text-sm text-gray-400">Categoría: Lenguajes</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">lang.typescript</code>
+                        <p class="text-gray-300">LSP (vtsls), treesitter, linting (eslint) y formateo. Soporta TS, JS, JSX, TSX.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow border-l-4 border-indigo-400">
+                        <h3 class="text-xl font-medium text-gray-50">Python</h3>
+                        <p class="text-sm text-gray-400">Categoría: Lenguajes</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">lang.python</code>
+                        <p class="text-gray-300">LSP (basedpyright/pyright), ruff para linting y formateo, depuración con debugpy, venv selector.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow border-l-4 border-indigo-400">
+                        <h3 class="text-xl font-medium text-gray-50">Rust</h3>
+                        <p class="text-sm text-gray-400">Categoría: Lenguajes</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">lang.rust</code>
+                        <p class="text-gray-300">LSP (rust-analyzer), treesitter, crates.nvim para gestión de dependencias Cargo, depuración.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow border-l-4 border-indigo-400">
+                        <h3 class="text-xl font-medium text-gray-50">Go</h3>
+                        <p class="text-sm text-gray-400">Categoría: Lenguajes</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">lang.go</code>
+                        <p class="text-gray-300">LSP (gopls), treesitter, gofumpt para formateo, goimports, depuración con delve.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow border-l-4 border-indigo-400">
+                        <h3 class="text-xl font-medium text-gray-50">Java</h3>
+                        <p class="text-sm text-gray-400">Categoría: Lenguajes</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">lang.java</code>
+                        <p class="text-gray-300">LSP (jdtls), treesitter, depuración, testing con nvim-jdtls.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow border-l-4 border-indigo-400">
+                        <h3 class="text-xl font-medium text-gray-50">C / C++</h3>
+                        <p class="text-sm text-gray-400">Categoría: Lenguajes</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">lang.clangd</code>
+                        <p class="text-gray-300">LSP (clangd), treesitter para C/C++, cmake, depuración integrada.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow border-l-4 border-indigo-400">
+                        <h3 class="text-xl font-medium text-gray-50">Lua</h3>
+                        <p class="text-sm text-gray-400">Categoría: Lenguajes</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">lang.lua (incluido por defecto)</code>
+                        <p class="text-gray-300">LSP (lua_ls) con soporte para la API de Neovim, treesitter, stylua para formateo.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow border-l-4 border-indigo-400">
+                        <h3 class="text-xl font-medium text-gray-50">JSON / YAML / TOML</h3>
+                        <p class="text-sm text-gray-400">Categoría: Lenguajes</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">lang.json / lang.yaml / lang.toml</code>
+                        <p class="text-gray-300">LSP, treesitter y esquemas (SchemaStore) para validación automática de archivos de configuración.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow border-l-4 border-indigo-400">
+                        <h3 class="text-xl font-medium text-gray-50">Docker</h3>
+                        <p class="text-sm text-gray-400">Categoría: Lenguajes</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">lang.docker</code>
+                        <p class="text-gray-300">LSP para Dockerfile y docker-compose, treesitter, autocompletado de imágenes.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow border-l-4 border-indigo-400">
+                        <h3 class="text-xl font-medium text-gray-50">Tailwind CSS</h3>
+                        <p class="text-sm text-gray-400">Categoría: Lenguajes</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">lang.tailwind</code>
+                        <p class="text-gray-300">LSP de Tailwind con autocompletado de clases, previsualización de colores y ordenamiento.</p>
+                    </div>
+
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow border-l-4 border-green-400">
+                        <h3 class="text-xl font-medium text-gray-50">Conform.nvim (Formateador)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Formateo</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">formatting.prettier / formatting.black</code>
+                        <p class="text-gray-300">Formateadores por lenguaje. Prettier (JS/TS/HTML/CSS), Black (Python), stylua (Lua), etc. Se activan por extra de lenguaje.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow border-l-4 border-green-400">
+                        <h3 class="text-xl font-medium text-gray-50">nvim-lint (Linter)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Linting</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">linting.eslint / linting.ruff</code>
+                        <p class="text-gray-300">Linters por lenguaje. ESLint (JS/TS), Ruff (Python), etc. Se integran automáticamente con los extras de lenguaje.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow border-l-4 border-green-400">
+                        <h3 class="text-xl font-medium text-gray-50">Formatear al guardar</h3>
+                        <p class="text-sm text-gray-400">Categoría: Formateo</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">&lt;Leader&gt;uf</code>
+                        <p class="text-gray-300">Activa/desactiva el formateo automático al guardar. Por defecto está activado en LazyVim.</p>
+                    </div>
+
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow border-l-4 border-yellow-400">
+                        <h3 class="text-xl font-medium text-gray-50">Copilot (Extra)</h3>
+                        <p class="text-sm text-gray-400">Categoría: IA</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">coding.copilot</code>
+                        <p class="text-gray-300">Activa GitHub Copilot para sugerencias inline de código. Requiere suscripción a GitHub Copilot.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow border-l-4 border-yellow-400">
+                        <h3 class="text-xl font-medium text-gray-50">Copilot Chat (Extra)</h3>
+                        <p class="text-sm text-gray-400">Categoría: IA</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">coding.copilot-chat</code>
+                        <p class="text-gray-300">Agrega chat interactivo con Copilot para explicar, refactorizar y generar código. Atajos con <code class="bg-gray-600 px-1 rounded">&lt;Leader&gt;a</code>.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow border-l-4 border-yellow-400">
+                        <h3 class="text-xl font-medium text-gray-50">DAP (Depuración)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Herramientas</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">dap.core</code>
+                        <p class="text-gray-300">Agrega soporte de depuración (Debug Adapter Protocol). <code class="bg-gray-600 px-1 rounded">&lt;Leader&gt;db</code> para breakpoint, <code class="bg-gray-600 px-1 rounded">&lt;Leader&gt;dc</code> para continuar.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow border-l-4 border-yellow-400">
+                        <h3 class="text-xl font-medium text-gray-50">Testing (neotest)</h3>
+                        <p class="text-sm text-gray-400">Categoría: Herramientas</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">test.core</code>
+                        <p class="text-gray-300">Framework de testing. <code class="bg-gray-600 px-1 rounded">&lt;Leader&gt;tt</code> ejecuta el test más cercano. <code class="bg-gray-600 px-1 rounded">&lt;Leader&gt;tT</code> ejecuta todo el archivo.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow border-l-4 border-yellow-400">
+                        <h3 class="text-xl font-medium text-gray-50">Mini.surround</h3>
+                        <p class="text-sm text-gray-400">Categoría: Coding</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">coding.mini-surround</code>
+                        <p class="text-gray-300">Agrega/cambia/borra delimitadores. <code class="bg-gray-600 px-1 rounded">gsa"</code> agrega comillas, <code class="bg-gray-600 px-1 rounded">gsd"</code> las borra, <code class="bg-gray-600 px-1 rounded">gsr"'</code> las cambia.</p>
+                    </div>
+                </div>
+            </section>
+
+             <section id="ai" class="mb-10 p-6 bg-gray-800 rounded-lg shadow-md">
+                <h2 class="text-3xl font-semibold text-gray-50 mb-4 border-b-2 border-indigo-500 pb-2">Copilot & IA</h2>
+                <p class="text-gray-300 mb-4">Comandos para GitHub Copilot en Neovim. Requiere activar el extra <code class="bg-gray-600 px-1 rounded">lazyvim.plugins.extras.coding.copilot</code> desde <code class="bg-gray-600 px-1 rounded">:LazyExtras</code>.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Activar/Autenticar Copilot</h3>
+                        <p class="text-sm text-gray-400">Categoría: Copilot</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:Copilot auth</code>
+                        <p class="text-gray-300">Inicia el proceso de autenticación con GitHub para usar Copilot.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Estado de Copilot</h3>
+                        <p class="text-sm text-gray-400">Categoría: Copilot</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:Copilot status</code>
+                        <p class="text-gray-300">Muestra si Copilot está activo, autenticado y funcionando correctamente.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Aceptar sugerencia</h3>
+                        <p class="text-sm text-gray-400">Categoría: Copilot</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">Tab</code>
+                        <p class="text-gray-300">Acepta la sugerencia completa de Copilot en modo insertar.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Aceptar palabra siguiente</h3>
+                        <p class="text-sm text-gray-400">Categoría: Copilot</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">Ctrl-w (en sugerencia)</code>
+                        <p class="text-gray-300">Acepta solo la siguiente palabra de la sugerencia de Copilot.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Aceptar línea siguiente</h3>
+                        <p class="text-sm text-gray-400">Categoría: Copilot</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">Ctrl-l (en sugerencia)</code>
+                        <p class="text-gray-300">Acepta solo la siguiente línea de la sugerencia de Copilot.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Rechazar sugerencia</h3>
+                        <p class="text-sm text-gray-400">Categoría: Copilot</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">Esc / Ctrl-] </code>
+                        <p class="text-gray-300">Rechaza la sugerencia actual de Copilot y continúa editando.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Siguiente/Anterior sugerencia</h3>
+                        <p class="text-sm text-gray-400">Categoría: Copilot</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">Alt-] / Alt-[</code>
+                        <p class="text-gray-300">Cicla entre las sugerencias alternativas de Copilot.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Activar/Desactivar Copilot</h3>
+                        <p class="text-sm text-gray-400">Categoría: Copilot</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">:Copilot enable / :Copilot disable</code>
+                        <p class="text-gray-300">Activa o desactiva Copilot para la sesión actual.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Copilot Chat - Abrir chat</h3>
+                        <p class="text-sm text-gray-400">Categoría: Copilot</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">&lt;Leader&gt;aa</code>
+                        <p class="text-gray-300">Abre el panel de Copilot Chat. Requiere el extra <code class="bg-gray-600 px-1 rounded">coding.copilot-chat</code>.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Copilot Chat - Explicar código</h3>
+                        <p class="text-sm text-gray-400">Categoría: Copilot</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">&lt;Leader&gt;ae</code>
+                        <p class="text-gray-300">Seleccioná código en modo visual y pedile a Copilot que lo explique.</p>
+                    </div>
+                    <div class="command-card bg-gray-700 p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-xl font-medium text-gray-50">Copilot Chat - Preguntar rápido</h3>
+                        <p class="text-sm text-gray-400">Categoría: Copilot</p>
+                        <code class="block bg-gray-600 text-gray-100 p-2 my-2 rounded font-mono text-base">&lt;Leader&gt;aq</code>
+                        <p class="text-gray-300">Abre un prompt rápido para hacerle una pregunta a Copilot sobre el código seleccionado.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <footer class="text-center mt-12 p-6 bg-gray-800 text-gray-400 text-sm">
+        <p>Desarrollada por <a href="https://nicomaure.com.ar" class="text-indigo-400 hover:text-indigo-300 transition-colors" target="_blank" rel="noopener noreferrer">nicomaure</a></p>
+    </footer>
+</body>
+</html>
